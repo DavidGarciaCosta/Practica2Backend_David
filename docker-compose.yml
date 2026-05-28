@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend_python
+    container_name: practica2_backend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - JWT_SECRET=Clave
+      - JWT_EXPIRES_MINUTES=60
+      - DATABASE_URL=sqlite:////app/data/backend_python.sqlite3
+    volumes:
+      - backend_data:/app/data
+      - backend_uploads:/app/uploads
+
+  frontend:
+    build: ./frontend
+    container_name: practica2_frontend
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  backend_data:
+  backend_uploads:

@@ -1,0 +1,16 @@
+{
+  "name": "pw2-frontend-svelte",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@sveltejs/vite-plugin-svelte": "^5.1.1",
+    "svelte": "^5.54.1",
+    "vite": "^6.3.5"
+  }
+}
